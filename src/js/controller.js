@@ -1,5 +1,6 @@
 import icons from 'url:../img/icons.svg'
-
+import 'core-js/stable';
+import 'regenerator-runtime/runtime'
 const recipeContainer = document.querySelector('.recipe');
 
 const timeout = function (s) {
@@ -28,11 +29,16 @@ const renderSpinner = function(parentEl) {
 const showRecepie = async function () {
   try{
 
+    const id = window.location.hash.slice(1);
+
+    if (!id) return;
+
+
     // 1) loading recepie
     renderSpinner(recipeContainer)
     const res = await fetch(
-      'https://forkify-api.jonas.io/api/v2/recipes/5ed6604591c37cdc054bc886',
-      // 'https://forkify-api.jonas.io/api/v2/recipes/664c8f193e7aa067e94e863d'
+      `https://forkify-api.jonas.io/api/v2/recipes/${id}`
+   
     );
     const data = await res.json();
     if (!res.ok) throw new Error(`${data.message}  (${res.status})`) 
@@ -146,5 +152,7 @@ const showRecepie = async function () {
     alert(err)
   }
 }
+['hashchange', load].forEach(ev => window.addEventListener(ev, showRecepie))
 
-showRecepie();
+// window.addEventListener('hashchange' , showRecepie);
+// window.addEventListener('load' , showRecepie)
